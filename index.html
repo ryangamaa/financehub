@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FinanceHub Pro</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<div class="logo">
+
+<i class="fa-solid fa-wallet"></i>
+
+<h2>FinanceHub</h2>
+
+</div>
+
+<ul>
+
+<li class="active">
+
+<i class="fa-solid fa-house"></i>
+
+Dashboard
+
+</li>
+
+<li>
+
+<i class="fa-solid fa-money-bill-transfer"></i>
+
+Movimentações
+
+</li>
+
+<li>
+
+<i class="fa-solid fa-credit-card"></i>
+
+Cartões
+
+</li>
+
+<li>
+
+<i class="fa-solid fa-chart-pie"></i>
+
+Relatórios
+
+</li>
+
+<li>
+
+<i class="fa-solid fa-bullseye"></i>
+
+Metas
+
+</li>
+
+<li>
+
+<i class="fa-solid fa-calendar-days"></i>
+
+Calendário
+
+</li>
+
+<li>
+
+<i class="fa-solid fa-gear"></i>
+
+Configurações
+
+</li>
+
+</ul>
+
+</div>
+
+<div class="main">
+
+<header>
+
+<div>
+
+<h1>Dashboard Financeiro</h1>
+
+<p>Controle total das suas finanças</p>
+
+</div>
+
+<div class="perfil">
+
+<button id="tema">
+
+<i class="fa-solid fa-moon"></i>
+
+</button>
+
+<div class="usuario">
+
+<img src="https://i.pravatar.cc/60" alt="">
+
+<div>
+
+<h3>Ryan Moura</h3>
+
+<span>Usuário Premium</span>
+
+</div>
+
+</div>
+
+</div>
+
+</header>
+
+<section class="cards">
+
+<div class="card saldo">
+
+<div>
+
+<p>Saldo Atual</p>
+
+<h2 id="saldo">
+R$ 0,00
+</h2>
+
+</div>
+
+<i class="fa-solid fa-wallet"></i>
+
+</div>
+
+<div class="card entrada">
+
+<div>
+
+<p>Receitas</p>
+
+<h2 id="entradas">
+R$0,00
+</h2>
+
+</div>
+
+<i class="fa-solid fa-arrow-trend-up"></i>
+
+</div>
+
+<div class="card saida">
+
+<div>
+
+<p>Despesas</p>
+
+<h2 id="saidas">
+R$0,00
+</h2>
+
+</div>
+
+<i class="fa-solid fa-arrow-trend-down"></i>
+
+</div>
+
+<div class="card economia">
+
+<div>
+
+<p>Economia</p>
+
+<h2 id="economia">
+R$0,00
+</h2>
+
+</div>
+
+<i class="fa-solid fa-piggy-bank"></i>
+
+</div>
+
+<div class="card investimento">
+
+<div>
+
+<p>Investimentos</p>
+
+<h2 id="investimentos">
+R$ 0,00
+</h2>
+
+</div>
+
+<i class="fa-solid fa-coins"></i>
+
+</div>
+
+<div class="card cartao">
+
+<div>
+
+<p>Fatura Cartão</p>
+
+<h2 id="faturaCartao">
+R$ 0,00
+</h2>
+
+</div>
+
+<i class="fa-solid fa-credit-card"></i>
+
+</div>
+
+<div class="card meta">
+
+<div>
+
+<p>Meta do mês</p>
+
+<h2 id="metaMes">
+0%
+</h2>
+
+</div>
+
+<i class="fa-solid fa-bullseye"></i>
+
+</div>
+
+<div class="card registros">
+
+<div>
+
+<p>Movimentações</p>
+
+<h2 id="totalRegistros">
+0
+</h2>
+
+</div>
+
+<i class="fa-solid fa-list"></i>
+
+</div>
+
+</section>
+
+<section class="graficos">
+
+<div class="grafico">
+
+<h2>Entradas x Saídas</h2>
+
+<canvas id="graficoLinha"></canvas>
+
+</div>
+
+<div class="grafico">
+
+<h2>Gastos por Categoria</h2>
+
+<canvas id="graficoPizza"></canvas>
+
+</div>
+
+</section>
+
+<section class="painelInferior">
+
+    <!-- Nova Movimentação -->
+    <div class="box movimentacao">
+
+        <h2>
+            <i class="fa-solid fa-plus"></i>
+            Nova Movimentação
+        </h2>
+
+        <div class="gridForm">
+
+            <div class="campo">
+                <label>Descrição</label>
+                <input type="text" id="descricao" placeholder="Ex.: Mercado">
+            </div>
+
+            <div class="campo">
+                <label>Valor</label>
+                <input type="number" id="valor" placeholder="0,00">
+            </div>
+
+            <div class="campo">
+                <label>Data</label>
+                <input type="date" id="data">
+            </div>
+
+            <div class="campo">
+                <label>Tipo</label>
+                <select id="tipo">
+
+                    <option>Entrada</option>
+                    <option>Saída</option>
+
+                </select>
+            </div>
+
+            <div class="campo">
+
+                <label>Categoria</label>
+
+                <select id="categoria">
+
+                    <option>🍔 Alimentação</option>
+                    <option>🚗 Transporte</option>
+                    <option>🏠 Casa</option>
+                    <option>💊 Saúde</option>
+                    <option>🎮 Lazer</option>
+                    <option>💰 Investimento</option>
+                    <option>📚 Estudos</option>
+                    <option>💳 Cartão</option>
+                    <option>💸 Apostas</option>
+                    <option>📦 Outros</option>
+
+                </select>
+
+            </div>
+
+            <div class="campo">
+
+                <label>Forma de pagamento</label>
+
+               <select id="pagamento">
+
+                    <option>PIX</option>
+                    <option>Dinheiro</option>
+                    <option>Cartão de Crédito</option>
+                    <option>Cartão de Débito</option>
+                    <option>Boleto</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <button class="btnPrincipal" onclick="adicionarMovimentacao()">
+
+            <i class="fa-solid fa-circle-plus"></i>
+
+            Adicionar Movimentação
+
+        </button>
+
+    </div>
+
+    <!-- Metas -->
+
+    <div class="box metas">
+
+        <h2>
+
+            <i class="fa-solid fa-bullseye"></i>
+
+            Metas Financeiras
+
+        </h2>
+
+        <div class="metaCard">
+
+            <h3>Comprar iPhone</h3>
+
+            <span>R$ 2.750 / R$ 4.500</span>
+
+            <div class="barra">
+
+                <div style="width:61%"></div>
+
+            </div>
+
+        </div>
+
+        <div class="metaCard">
+
+            <h3>Viagem</h3>
+
+            <span>R$ 1.250 / R$ 3.000</span>
+
+            <div class="barra">
+
+                <div style="width:42%"></div>
+
+            </div>
+
+        </div>
+
+        <div class="metaCard">
+
+            <h3>Reserva de Emergência</h3>
+
+            <span>R$ 9.000 / R$ 15.000</span>
+
+            <div class="barra">
+
+                <div style="width:60%"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="cartoesCredito">
+
+<h2>
+
+<i class="fa-solid fa-credit-card"></i>
+
+Meus Cartões
+
+</h2>
+
+<div class="cardsCredito">
+
+<div class="credito nubank">
+
+<p>Nubank</p>
+
+<h3>**** **** **** ****</h3>
+
+<span>Limite R$ 0</span>
+
+<h4>Fatura Atual</h4>
+
+<h2>R$ 0</h2>
+
+</div>
+
+<div class="credito inter">
+
+<p>Banco Inter</p>
+
+<h3>**** **** **** ****</h3>
+
+<span>Limite R$ 0</span>
+
+<h4>Fatura Atual</h4>
+
+<h2>R$ 0</h2>
+
+</div>
+
+<div class="credito itau">
+
+<p>Itaú</p>
+
+<h3>**** **** **** ****</h3>
+
+<span>Limite R$ 0</span>
+
+<h4>Fatura Atual</h4>
+
+<h2>R$ 0</h2>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="historico">
+
+<div class="topoTabela">
+
+<h2>
+
+<i class="fa-solid fa-clock-rotate-left"></i>
+
+Histórico Financeiro
+
+</h2>
+
+<div class="filtros">
+
+<input
+type="text"
+id="buscar"
+placeholder="Pesquisar...">
+
+<select id="filtroCategoria">
+
+    <option value="">Todas Categorias</option>
+
+    <option value="🍔 Alimentação">🍔 Alimentação</option>
+
+    <option value="🚗 Transporte">🚗 Transporte</option>
+
+    <option value="🏠 Casa">🏠 Casa</option>
+
+    <option value="💊 Saúde">💊 Saúde</option>
+
+    <option value="🎮 Lazer">🎮 Lazer</option>
+
+    <option value="💰 Investimento">💰 Investimento</option>
+
+    <option value="📚 Estudos">📚 Estudos</option>
+
+    <option value="💳 Cartão">💳 Cartão</option>
+
+    <option value="💸 Apostas">💸 Apostas</option>
+
+    <option value="📦 Outros">📦 Outros</option>
+
+</select>
+
+<select id="filtroTipo">
+
+    <option value="">Todos</option>
+
+    <option value="Entrada">Entrada</option>
+
+    <option value="Saída">Saída</option>
+
+</select>
+
+</div>
+
+</div>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Data</th>
+
+<th>Descrição</th>
+
+<th>Categoria</th>
+
+<th>Pagamento</th>
+
+<th>Tipo</th>
+
+<th>Valor</th>
+
+<th>Ações</th>
+
+</tr>
+
+</thead>
+
+<tbody id="lista">
+
+</tbody>
+
+</table>
+
+</section>
+
+<!-- ============================= -->
+<!-- ESTATÍSTICAS -->
+<!-- ============================= -->
+
+<section class="estatisticas">
+
+    <div class="box">
+
+        <h2>
+            <i class="fa-solid fa-chart-line"></i>
+            Estatísticas
+        </h2>
+
+        <div class="estatistica">
+
+            <div>
+                <span>Maior gasto</span>
+                <strong>R$ 0</strong>
+            </div>
+
+            <div>
+                <span>Maior receita</span>
+                <strong>R$ 0</strong>
+            </div>
+
+            <div>
+                <span>Média diária</span>
+                <strong>R$ 0</strong>
+            </div>
+
+            <div>
+                <span>Economia do mês</span>
+                <strong>R$ 0</strong>
+            </div>
+
+            <div>
+                <span>Total investido</span>
+                <strong>R$ 0</strong>
+            </div>
+
+            <div>
+                <span>Meta concluída</span>
+                <strong>0%</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ============================= -->
+<!-- CALENDÁRIO -->
+<!-- ============================= -->
+
+<section class="calendario">
+
+    <div class="box">
+
+        <h2>
+
+            <i class="fa-solid fa-calendar-days"></i>
+
+            Calendário Financeiro
+
+        </h2>
+
+        <div id="calendar"></div>
+
+    </div>
+
+</section>
+
+<!-- ============================= -->
+<!-- NOTIFICAÇÕES -->
+<!-- ============================= -->
+
+<section class="notificacoes">
+
+    <div class="box">
+
+        <h2>
+
+            <i class="fa-solid fa-bell"></i>
+
+            Alertas
+
+        </h2>
+
+        <ul>
+
+            <li>
+                ****
+            </li>
+
+            <li>
+                ****
+            </li>
+
+            <li>
+                ****
+            </li>
+
+            <li>
+                ****
+            </li>
+
+            <li>
+                ****
+            </li>
+
+        </ul>
+
+    </div>
+
+</section>
+
+<!-- ============================= -->
+<!-- MODAL -->
+<!-- ============================= -->
+
+<div class="modal" id="modalEditar">
+
+    <div class="modalContent">
+
+        <h2>Editar Movimentação</h2>
+
+        <input
+        type="text"
+        id="editarDescricao">
+
+        <input
+        type="number"
+        id="editarValor">
+
+        <input
+        type="date"
+        id="editarData">
+
+        <select id="editarTipo">
+
+            <option>Entrada</option>
+            <option>Saída</option>
+
+        </select>
+
+        <div class="botoesModal">
+
+            <button id="btnSalvar">
+
+                Salvar
+
+            </button>
+
+            <button id="btnCancelar">
+
+                Cancelar
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ============================= -->
+<!-- RODAPÉ -->
+<!-- ============================= -->
+
+<footer>
+
+    <div>
+
+        <h3>FinanceHub Pro</h3>
+
+        <p>
+
+            Sistema completo de gestão financeira.
+
+        </p>
+
+    </div>
+
+    <div>
+
+        <p>
+
+            Desenvolvido com HTML, CSS e JavaScript.
+
+        </p>
+
+    </div>
+
+</footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
